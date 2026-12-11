@@ -6,25 +6,25 @@ import {FIELDS,openWheel} from './wheel.js';
 
 /* Zeile mit −/+; wird auch im Screen "Gespeichert" genutzt */
 export function stepper(key,label,val,sub,show){
-  return `<div class="rowx"><span>${label}${sub?`<small>${sub}</small>`:''}</span><span class="stp">
+  return `<div class="rowx" data-setting="${label}" data-value="${show??val}"><span>${label}${sub?`<small>${sub}</small>`:''}</span><span class="stp">
   <button data-step="${key}" data-d="-1" aria-label="${label} weniger">−</button><span class="val num">${show??val}</span>
   <button data-step="${key}" data-d="1" aria-label="${label} mehr">+</button></span></div>`}
 function chips(key,vals,cur){
-  return `<div class="chips" style="grid-template-columns:repeat(${vals.length},minmax(0,1fr))">${vals.map(([v,l])=>`<button data-quick="${key}" data-v="${v}" aria-pressed="${v===cur}">${l}</button>`).join('')}</div>`}
+  return `<div class="chips" data-quick-for="${FIELDS[key.split('.')[1]]}" style="grid-template-columns:repeat(${vals.length},minmax(0,1fr))">${vals.map(([v,l])=>`<button data-quick="${key}" data-v="${v}" aria-pressed="${v===cur}">${l}</button>`).join('')}</div>`}
 function bigCard(key,top,val,hint){
-  return `<button class="card big" data-pick="${key}" aria-label="${FIELDS[key.split('.')[1]]} ändern"><span class="t">${top}</span><span class="v">${val}</span><span class="h">${hint}</span></button>`}
+  return `<button class="card big" data-pick="${key}" data-setting="${FIELDS[key.split('.')[1]]}" data-value="${val}" aria-label="${FIELDS[key.split('.')[1]]} ändern"><span class="t">${top}</span><span class="v">${val}</span><span class="h">${hint}</span></button>`}
 function rftViz(c){
   if(!c.rounds)return '';const n=c.rounds,W=1000,g=n>20?4:8,w=(W-g*(n-1))/n;
   let o='';for(let i=0;i<n;i++)o+=`<rect x="${(i*(w+g)).toFixed(1)}" y="0" width="${w.toFixed(1)}" height="14" fill="#ff3b2f"/>`;
   const pace=c.cap?`max. <b>${fmt(c.cap/n)}</b> pro Runde`:'ohne Cap';
-  return `<div class="tl"><div class="r"><span class="lab">${n} ${n===1?'Runde':'Runden'} auf Zeit</span><span class="lab">${pace}</span></div><svg viewBox="0 0 ${W} 14" preserveAspectRatio="none" role="img" aria-label="${n} Runden${c.cap?', höchstens '+fmt(c.cap/n)+' pro Runde':''}">${o}</svg></div>`}
+  return `<div class="tl" data-overview><div class="r"><span class="lab">${n} ${n===1?'Runde':'Runden'} auf Zeit</span><span class="lab">${pace}</span></div><svg viewBox="0 0 ${W} 14" preserveAspectRatio="none" role="img" aria-label="${n} Runden${c.cap?', höchstens '+fmt(c.cap/n)+' pro Runde':''}">${o}</svg></div>`}
 function timeline(m,c){
   const T=total(m,c);if(!T)return '';let x=0,o='';const W=1000,k=W/T;
   const r=(w,col,op,y=0,h=14)=>{o+=`<rect x="${(x+1).toFixed(1)}" y="${y}" width="${Math.max(1,w*k-2).toFixed(1)}" height="${h}" fill="${col}" fill-opacity="${op}"/>`;x+=w*k};
   if(m==='tabata')for(let s=0;s<c.sets;s++){for(let i=0;i<c.rounds;i++){r(c.work,'#ff3b2f',1);if(i<c.rounds-1&&c.rest)r(c.rest,'#2fe36a',.8)}if(s<c.sets-1&&c.setRest)r(c.setRest,'#2fe36a',.4,4,6)}
   if(m==='emom')for(let i=0;i<c.rounds;i++)r(c.every,'#ff3b2f',1);
   if(m==='amrap')for(let i=0;i<c.sets;i++){r(c.dur,'#ff3b2f',1);if(i<c.sets-1&&c.setRest)r(c.setRest,'#2fe36a',.5,4,6)}
-  return `<div class="tl"><div class="r"><span class="lab">${m==='emom'?`${c.rounds} × ${fmt(c.every)}`:'Ablauf'}</span><span class="lab">Gesamt <b>${fmt(T)}</b></span></div><svg viewBox="0 0 ${W} 14" preserveAspectRatio="none" role="img" aria-label="Ablauf, ${fmt(T)} gesamt">${o}</svg></div>`}
+  return `<div class="tl" data-overview><div class="r"><span class="lab">${m==='emom'?`${c.rounds} × ${fmt(c.every)}`:'Ablauf'}</span><span class="lab">Gesamt <b>${fmt(T)}</b></span></div><svg viewBox="0 0 ${W} 14" preserveAspectRatio="none" role="img" aria-label="Ablauf, ${fmt(T)} gesamt">${o}</svg></div>`}
 
 export function renderSetup(){
   const m=S.mode,c=S.cfg[m];
@@ -32,17 +32,17 @@ export function renderSetup(){
   let h='';
   if(m==='tabata'){
     h=`<div class="card" style="padding:12px 14px 4px"><div class="lab" style="margin-bottom:8px">Eine Runde</div>
-      <div class="blocks"><button class="block" data-pick="tabata.work"><span class="k"><i class="dot"></i>Work</span><span class="v">${fmt(c.work)}</span></button>
-      <button class="block rest" data-pick="tabata.rest"><span class="k"><i class="dot"></i>Rest</span><span class="v">${fmt(c.rest)}</span></button></div>
+      <div class="blocks"><button class="block" data-pick="tabata.work" data-setting="Work" data-value="${fmt(c.work)}"><span class="k"><i class="dot"></i>Work</span><span class="v">${fmt(c.work)}</span></button>
+      <button class="block rest" data-pick="tabata.rest" data-setting="Rest" data-value="${fmt(c.rest)}"><span class="k"><i class="dot"></i>Rest</span><span class="v">${fmt(c.rest)}</span></button></div>
       <div style="margin:0 -14px">${stepper('tabata.rounds','Runden',c.rounds)}</div></div>
       <div class="card">${stepper('tabata.sets','Sätze',c.sets,'Alle Runden noch einmal')}
-      ${c.sets>1?`<button class="rowx" data-pick="tabata.setRest"><span style="display:flex;align-items:center;gap:8px"><i class="dot" style="background:var(--grn);opacity:.55"></i>Rest zwischen Sätzen</span><span class="val">${fmt(c.setRest)}</span></button>`:''}</div>
+      ${c.sets>1?`<button class="rowx" data-pick="tabata.setRest" data-setting="Rest zwischen Sätzen" data-value="${fmt(c.setRest)}"><span style="display:flex;align-items:center;gap:8px"><i class="dot" style="background:var(--grn);opacity:.55"></i>Rest zwischen Sätzen</span><span class="val">${fmt(c.setRest)}</span></button>`:''}</div>
       ${timeline(m,c)}`}
   if(m==='amrap'){
     h=bigCard('amrap.dur','So viele Runden wie möglich in',fmt(c.dur),'Antippen zum Ändern')+
       chips('amrap.dur',[[300,'5 min'],[600,'10 min'],[720,'12 min'],[900,'15 min'],[1200,'20 min']],c.dur)+
       `<div class="card">${stepper('amrap.sets','Sätze',c.sets,'Mehrere AMRAPs mit Rest dazwischen')}
-      ${c.sets>1?`<button class="rowx" data-pick="amrap.setRest"><span style="display:flex;align-items:center;gap:8px"><i class="dot" style="background:var(--grn);opacity:.55"></i>Rest zwischen Sätzen</span><span class="val">${fmt(c.setRest)}</span></button>`:''}</div>`+
+      ${c.sets>1?`<button class="rowx" data-pick="amrap.setRest" data-setting="Rest zwischen Sätzen" data-value="${fmt(c.setRest)}"><span style="display:flex;align-items:center;gap:8px"><i class="dot" style="background:var(--grn);opacity:.55"></i>Rest zwischen Sätzen</span><span class="val">${fmt(c.setRest)}</span></button>`:''}</div>`+
       (c.sets>1?timeline(m,c):'')}
   if(m==='emom'){
     h=bigCard('emom.every','Jede Runde startet alle',fmt(c.every),'Was übrig bleibt, ist dein Rest')+

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Führt die Specs in tests/features/*.feature aus. Ohne Abhängigkeiten: braucht nur Node und Chrome (oder Edge).
    Aufruf:  node tests/run.js              alle Features
-            node tests/run.js loeschen     nur Features, deren Dateiname „loeschen“ enthält
+            node tests/run.js amrap        nur Features, deren Pfad „amrap“ enthält (z. B. der Ordner amrap/)
             node tests/run.js --alle       zusätzlich alle Schritte ausgeben (liest sich wie die Spec)
    Chrome-Pfad bei Bedarf über die Umgebungsvariable CHROME setzen. */
 const http=require('http'),fs=require('fs'),path=require('path'),os=require('os'),{spawn,spawnSync}=require('child_process');
@@ -20,13 +20,21 @@ function findChrome(){
     :['/usr/bin/google-chrome','/usr/bin/chromium','/usr/bin/chromium-browser'];
   return cands.find(p=>fs.existsSync(p))}
 
+/* Reihenfolge der Specs wie in der App: erst was für alle Modi gilt, dann die Modi in der Reihenfolge der Auswahl,
+   zuletzt der Screen „Gespeichert“. Innerhalb eines Ordners nach Dateiname (1-einstellen, 2-timer, 3-ergebnis). */
+const ORDER=['alle-modi','for-time','amrap','emom','tabata','gespeichert'];
+const rank=f=>{const i=ORDER.indexOf(f.split('/')[0]);return i<0?ORDER.length:i};
+const byOrder=(a,b)=>rank(a)-rank(b)||a.localeCompare(b);
+
 /* ---------- Test-Server: liefert App und Tests aus, fügt die simulierte Uhr ein, nimmt das Ergebnis an ---------- */
 let onResult;
 const server=http.createServer((req,res)=>{
   const url=new URL(req.url,'http://localhost');
   if(req.method==='POST'&&url.pathname==='/__result'){let b='';req.on('data',d=>b+=d);req.on('end',()=>{res.end('ok');onResult(JSON.parse(b))});return}
   if(url.pathname==='/__features'){
-    const list=fs.readdirSync(FEATURES).filter(f=>f.endsWith('.feature')&&f.includes(filter)).sort();
+    /* auch in Unterordnern (ein Ordner je Workout-Typ), als Pfad relativ zu tests/features */
+    const list=fs.readdirSync(FEATURES,{recursive:true}).map(f=>f.split(path.sep).join('/'))
+      .filter(f=>f.endsWith('.feature')&&f.includes(filter)).sort(byOrder);
     res.writeHead(200,{'Content-Type':'application/json'});return res.end(JSON.stringify(list))}
   const file=path.join(ROOT,decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname));
   if(!file.startsWith(ROOT)){res.writeHead(403);return res.end()}

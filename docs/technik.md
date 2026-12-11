@@ -39,7 +39,7 @@ wod-clock/
 │   ├── technik.md         # diese Datei
 │   └── tests.md           # Teststrategie und Beispiel
 ├── tests/
-│   ├── features/          # Specs als .feature-Dateien
+│   ├── features/          # Specs: alle-modi, ein Ordner pro Typ, gespeichert
 │   ├── steps.js           # Glue-Code: verbindet jeden Satz mit der App
 │   ├── run.js             # startet Test-Server und Chrome, gibt das Ergebnis aus
 │   ├── screenshots.js     # erzeugt die Bilder in screenshots/ neu

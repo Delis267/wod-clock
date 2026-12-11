@@ -81,7 +81,7 @@ function draw(s,el,rem){
       const sp=R.laps.map((t,i)=>[i+1,t-(R.laps[i-1]||0),t]);
       const best=sp.length>1?Math.min(...sp.map(x=>x[1])):-1;
       h=`<div class="hint" data-hint><i></i>${R.paused?'Lange halten setzt fort':'Tippen zählt eine Runde, lange halten pausiert'}</div>`+(sp.length?`<div class="splits"><div class="sh2"><span>Runde</span><span>Zeit</span><span>Gesamt</span><span></span></div><div class="list2">${sp.slice().reverse().map(([n,d,t])=>{const arm=R.delArm&&R.delArm.i===n-1;
-        return `<div class="row${d===best?' best':''}${arm?' arm':''}" data-lap="${n}"${arm?' data-armed':''}><span data-col="runde">${n}</span><b data-col="zeit">${arm?'Löschen?':fmt(d)}</b><span data-col="gesamt">${fmt(t)}</span><button class="del" data-del="${n-1}" aria-label="${arm?`Runde ${n} wirklich löschen`:`Runde ${n} löschen`}">${ICON.x}</button></div>`}).join('')}</div></div>`:'')}
+        return `<div class="row${d===best?' best':''}${arm?' arm':''}" data-lap="${n}"${d===best?' data-best':''}${arm?' data-armed':''}><span data-col="runde">${n}</span><b data-col="zeit">${arm?'Löschen?':fmt(d)}</b><span data-col="gesamt">${fmt(t)}</span><button class="del" data-del="${n-1}" aria-label="${arm?`Runde ${n} wirklich löschen`:`Runde ${n} löschen`}">${ICON.x}</button></div>`}).join('')}</div></div>`:'')}
     else if(R.paused)h=`<div class="hint" data-hint><i></i>Antippen setzt fort</div>`;
     else h=`<div class="hint" data-hint><i></i>Uhr antippen pausiert</div>`;
     /* Scrollposition der Rundenliste beim Neuzeichnen behalten */

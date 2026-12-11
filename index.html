@@ -41,15 +41,15 @@
       <button class="sq" id="back" aria-label="Zurück zum Timer"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
       <h1 style="font-size:28px">Gespeichert</h1>
     </div>
-    <div class="card stat"><b id="count">0</b><span id="countL">Workouts geschafft</span></div>
-    <div class="h2"><span>Ergebnisse<small>letzte 10</small></span><button id="clearRes">Leeren</button></div>
+    <div class="card stat" data-section="Workouts geschafft"><b id="count">0</b><span id="countL">Workouts geschafft</span></div>
+    <div class="h2" data-section="Ergebnisse"><span>Ergebnisse<small>letzte 10</small></span><button id="clearRes">Leeren</button></div>
     <div class="card list" id="resList"></div>
-    <div class="h2"><span>Favoriten</span></div>
+    <div class="h2" data-section="Favoriten"><span>Favoriten</span></div>
     <div class="card list" id="favList"></div>
-    <div class="h2"><span>Verlauf<small>letzte 10</small></span><button id="clearHist">Leeren</button></div>
+    <div class="h2" data-section="Verlauf"><span>Verlauf<small>letzte 10</small></span><button id="clearHist">Leeren</button></div>
     <div class="card list" id="histList"></div>
     <p class="note">Antippen lädt den Timer. Der Stern macht ihn zum Favoriten oder entfernt ihn.</p>
-    <div class="h2"><span>Einstellungen</span></div>
+    <div class="h2" data-section="Einstellungen"><span>Einstellungen</span></div>
     <div class="card" id="prefs"></div>
     <p class="note" id="ver"></p>
   </div>

@@ -9,7 +9,7 @@ export function splitsHTML(sets){
   const groups=sets.map((r,si)=>{const ts=r.times||[],sp=ts.map((t,i)=>[i+1,t-(ts[i-1]||0),t]);
     const best=sp.length>1?Math.min(...sp.map(x=>x[1])):-1;
     return `<div data-set="${si+1}">${multi?`<div class="sl">Satz ${si+1}</div>`:''}${sp.length?sp.map(([n,d,t])=>
-      `<div class="row${d===best?' best':''}" data-lap="${n}"><span data-col="runde">${n}</span><b data-col="zeit">${fmt(d)}</b><span data-col="gesamt">${fmt(t)}</span></div>`).join(''):'<div class="row none">keine Runde</div>'}</div>`}).join('');
+      `<div class="row${d===best?' best':''}" data-lap="${n}"${d===best?' data-best':''}><span data-col="runde">${n}</span><b data-col="zeit">${fmt(d)}</b><span data-col="gesamt">${fmt(t)}</span></div>`).join(''):'<div class="row none">keine Runde</div>'}</div>`}).join('');
   return `<div class="sh2"><span>Runde</span><span>Zeit</span><span>Gesamt</span></div><div class="list2">${groups}</div>`}
 
 /* Kurzfassung eines Ergebnisses für die Ergebnisliste */
