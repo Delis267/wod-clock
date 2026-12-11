@@ -30,6 +30,15 @@ Funktionalität: Gespeichert – Ergebnisse
       | EMOM     | EMOM hat 3 Runden zu je 60 Sekunden                                        | 180      | EMOM 3    | Work 3:00             |
       | Tabata   | Tabata ist eingestellt auf 20 Sekunden Work, 10 Sekunden Rest und 2 Runden | 50       | 20/10 × 2 | Work 0:40             |
 
+  Szenario: Eine einzelne Runde heißt „1 Runde“
+    Angenommen der Countdown ist aus
+    Und For Time hat 1 Runden als Ziel und kein Cap
+    Wenn ich "For Time" starte
+    Und ich tippe Runden bei 1:30
+    Und ich auf "Zum Timer" tippe
+    Und ich auf "Favoriten und Verlauf" tippe
+    Dann ist das oberste Ergebnis "1 RFT" mit "1:30 · 1 Runde"
+
   Szenario: Ein abgebrochenes Workout landet nicht in den Ergebnissen
     Angenommen der Countdown ist aus
     Wenn ich "AMRAP" starte

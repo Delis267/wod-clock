@@ -1,5 +1,5 @@
 /* Rundenzeiten nach dem Workout (Ergebnis-Screen und Ergebnisliste) */
-import {fmt} from './util.js';
+import {fmt,rounds} from './util.js';
 
 /* chronologisch und je Satz gruppiert; die schnellste Runde eines Satzes ist hervorgehoben.
    sets: [{times:[Sekunden ab Satzbeginn je Tipp]}] */
@@ -16,6 +16,6 @@ export function splitsHTML(sets){
 export function summary(e){
   const r=e.res||[];
   if(e.mode==='fortime'){const x=r[0]||{el:0,laps:0};
-    return x.capped?`Time Cap · ${x.laps} Runden`:fmt(x.el)+(x.laps?` · ${x.laps} Runden`:'')}
-  if(e.mode==='amrap'){const n=r.reduce((a,x)=>a+x.laps,0);return `${n} Runden`}
+    return x.capped?`Time Cap · ${rounds(x.laps)}`:fmt(x.el)+(x.laps?` · ${rounds(x.laps)}`:'')}
+  if(e.mode==='amrap'){const n=r.reduce((a,x)=>a+x.laps,0);return rounds(n)}
   return `Work ${fmt(e.work||0)}`}

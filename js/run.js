@@ -1,6 +1,6 @@
 /* Laufender Timer: Ablaufsteuerung, Anzeige, Bedienung, Ergebnis-Screen.
    Die Bedienlogik ist in tests/features/ als ausführbare Spec beschrieben. */
-import {$,fmt,ledTime,clone} from './util.js';
+import {$,fmt,rounds,ledTime,clone} from './util.js';
 import {setLed} from './led.js';
 import {S,D,save,saveHist,saveCount,saveResults} from './state.js';
 import {splitsHTML} from './splits.js';
@@ -150,7 +150,7 @@ function finish(completed){
     if(r.capped){title='Time Cap';led=ledTime(c.cap);rows=res('Runden geschafft',r.laps)}
     else{title='Time!';led=ledTime(r.el);rows=res('Deine Zeit',fmt(r.el))+(r.laps?res('Runden',r.laps):'')}}
   else if(m==='amrap'){const sum=R.res.reduce((a,r)=>a+r.laps,0);title='Time!';led=String(sum).padStart(2,' ');
-    rows=R.res.length>1?R.res.map((r,i)=>res(`Satz ${i+1}`,`${r.laps} Runden`)).join('')+res('Gesamt',`${sum} Runden`):res(`Runden in ${fmt(c.dur)}`,sum)}
+    rows=R.res.length>1?R.res.map((r,i)=>res(`Satz ${i+1}`,rounds(r.laps))).join('')+res('Gesamt',rounds(sum)):res(`Runden in ${fmt(c.dur)}`,sum)}
   else rows=res('Work gesamt',fmt(R.workTotal))+res('Workouts insgesamt',D.count);
   $('#fT').textContent=title;$('#fS').textContent=sub;setLed($('#ledF'),led);$('#fR').innerHTML=rows;
   $('#fSp').innerHTML=lapMode(m)?splitsHTML(R.res):'';

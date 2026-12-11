@@ -40,6 +40,20 @@ Funktionalität: AMRAP – Ergebnis
       | 2    | 1     | 0:45 | 0:45   |
       | 2    | 2     | 0:45 | 1:30   |
 
+  Szenario: Eine einzelne Runde heißt „1 Runde“
+    Angenommen der Countdown ist aus
+    Und AMRAP dauert 2 Minuten
+    Und AMRAP hat 2 Sätze mit 60 Sekunden Rest dazwischen
+    Wenn ich "AMRAP" starte
+    Und ich tippe Runden bei 1:00
+    Und 240 Sekunden vergehen
+    Dann erscheint das Ergebnis "Time!" für "2 × AMRAP 2"
+    Und das Ergebnis zeigt:
+      | Zeile  | Wert     |
+      | Satz 1 | 1 Runde  |
+      | Satz 2 | 0 Runden |
+      | Gesamt | 1 Runde  |
+
   Szenario: Ohne getippte Runde gibt es keine Rundenliste
     Angenommen der Countdown ist aus
     Und AMRAP dauert 1 Minute
