@@ -30,8 +30,8 @@ function renderSaved(){
   $('#histList').innerHTML=D.hist.length?D.hist.map((e,i)=>item('h',i,e)).join(''):'<div class="empty">Noch kein Verlauf. Jeder gestartete Timer landet hier.</div>';
   $('#clearHist').classList.toggle('hide',!D.hist.length);
   const th=[['system','Auto'],['light','Hell'],['dark','Dunkel']];
-  $('#prefs').innerHTML=`<div class="rowx"><span>Töne</span><button class="sw" role="switch" data-sw="sound" aria-checked="${S.sound}" aria-label="Töne"></button></div>
-   <div class="rowx"><span>Darstellung</span><span class="mini" role="group" aria-label="Darstellung">${th.map(([v,l])=>`<button data-theme="${v}" aria-pressed="${S.theme===v}">${l}</button>`).join('')}</span></div>`;
+  $('#prefs').innerHTML=`<div class="rowx" data-setting="Töne" data-value="${S.sound?'an':'aus'}"><span>Töne</span><button class="sw" role="switch" data-sw="sound" aria-checked="${S.sound}" aria-label="Töne"></button></div>
+   <div class="rowx" data-setting="Darstellung" data-value="${(th.find(t=>t[0]===S.theme)||th[0])[1]}"><span>Darstellung</span><span class="mini" role="group" aria-label="Darstellung">${th.map(([v,l])=>`<button data-theme="${v}" aria-pressed="${S.theme===v}">${l}</button>`).join('')}</span></div>`;
   /* installierte Version = Name des Offline-Caches (z. B. wod-clock-1.4.2, gesetzt vom Deploy); ohne Service Worker leer */
   try{caches.keys().then(k=>{const v=k.find(x=>x.startsWith('wod-clock-'));$('#ver').textContent=v?'Version '+v.slice(10):''}).catch(()=>{})}catch(e){}}
 

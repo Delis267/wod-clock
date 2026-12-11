@@ -1,6 +1,6 @@
 /* Laufender Timer: Ablaufsteuerung, Anzeige, Bedienung, Ergebnis-Screen.
    Die Bedienlogik ist in tests/features/ als ausführbare Spec beschrieben. */
-import {$,fmt,ledTime,clone} from './util.js';
+import {$,fmt,rounds,ledTime,clone} from './util.js';
 import {setLed} from './led.js';
 import {S,D,save,saveHist,saveCount,saveResults} from './state.js';
 import {splitsHTML} from './splits.js';
@@ -81,7 +81,7 @@ function draw(s,el,rem){
       const sp=R.laps.map((t,i)=>[i+1,t-(R.laps[i-1]||0),t]);
       const best=sp.length>1?Math.min(...sp.map(x=>x[1])):-1;
       h=`<div class="hint" data-hint><i></i>${R.paused?'Lange halten setzt fort':'Tippen zählt eine Runde, lange halten pausiert'}</div>`+(sp.length?`<div class="splits"><div class="sh2"><span>Runde</span><span>Zeit</span><span>Gesamt</span><span></span></div><div class="list2">${sp.slice().reverse().map(([n,d,t])=>{const arm=R.delArm&&R.delArm.i===n-1;
-        return `<div class="row${d===best?' best':''}${arm?' arm':''}" data-lap="${n}"${arm?' data-armed':''}><span data-col="runde">${n}</span><b data-col="zeit">${arm?'Löschen?':fmt(d)}</b><span data-col="gesamt">${fmt(t)}</span><button class="del" data-del="${n-1}" aria-label="${arm?`Runde ${n} wirklich löschen`:`Runde ${n} löschen`}">${ICON.x}</button></div>`}).join('')}</div></div>`:'')}
+        return `<div class="row${d===best?' best':''}${arm?' arm':''}" data-lap="${n}"${d===best?' data-best':''}${arm?' data-armed':''}><span data-col="runde">${n}</span><b data-col="zeit">${arm?'Löschen?':fmt(d)}</b><span data-col="gesamt">${fmt(t)}</span><button class="del" data-del="${n-1}" aria-label="${arm?`Runde ${n} wirklich löschen`:`Runde ${n} löschen`}">${ICON.x}</button></div>`}).join('')}</div></div>`:'')}
     else if(R.paused)h=`<div class="hint" data-hint><i></i>Antippen setzt fort</div>`;
     else h=`<div class="hint" data-hint><i></i>Uhr antippen pausiert</div>`;
     /* Scrollposition der Rundenliste beim Neuzeichnen behalten */
@@ -150,7 +150,7 @@ function finish(completed){
     if(r.capped){title='Time Cap';led=ledTime(c.cap);rows=res('Runden geschafft',r.laps)}
     else{title='Time!';led=ledTime(r.el);rows=res('Deine Zeit',fmt(r.el))+(r.laps?res('Runden',r.laps):'')}}
   else if(m==='amrap'){const sum=R.res.reduce((a,r)=>a+r.laps,0);title='Time!';led=String(sum).padStart(2,' ');
-    rows=R.res.length>1?R.res.map((r,i)=>res(`Satz ${i+1}`,`${r.laps} Runden`)).join('')+res('Gesamt',`${sum} Runden`):res(`Runden in ${fmt(c.dur)}`,sum)}
+    rows=R.res.length>1?R.res.map((r,i)=>res(`Satz ${i+1}`,rounds(r.laps))).join('')+res('Gesamt',rounds(sum)):res(`Runden in ${fmt(c.dur)}`,sum)}
   else rows=res('Work gesamt',fmt(R.workTotal))+res('Workouts insgesamt',D.count);
   $('#fT').textContent=title;$('#fS').textContent=sub;setLed($('#ledF'),led);$('#fR').innerHTML=rows;
   $('#fSp').innerHTML=lapMode(m)?splitsHTML(R.res):'';
