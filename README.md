@@ -26,7 +26,7 @@
 
 ## Auf einen Blick
 
-- **Vier Modi**: For Time, AMRAP, EMOM und Tabata, in wenigen Sekunden eingestellt, Countdown (3, 5, 10 oder 30 s) direkt über dem Start-Knopf
+- **Vier Modi**: For Time, AMRAP, EMOM und Tabata, in wenigen Sekunden eingestellt, Countdown (3, 5, 10 oder 30 s) direkt unter dem Start-Knopf
 - **Große 7-Segment-Uhr**, hochkant und quer: Rot für Work, Grün für Rest, Bernstein für Runden
 - **Runden per Tippen** auf die Uhr zählen, mit Zwischenzeit pro Runde
 - **Ergebnis nach dem Workout** mit allen Rundenzeiten, die letzten 10 bleiben gespeichert
@@ -67,6 +67,7 @@
       <h3>Tabata</h3>
       Work und Rest im Wechsel, Rot und Grün schon von weitem zu erkennen.
       Work, Rest, Runden und Sätze einstellbar, Standard ist klassisch 20/10 × 8.
+      Bei mehreren Sätzen kommt der Rest nach der letzten Runde auf Wunsch zur Pause zwischen den Sätzen dazu.
     </td>
   </tr>
 </table>

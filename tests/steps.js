@@ -65,6 +65,7 @@ step('Tabata ist eingestellt auf {int} Sekunden Work, {int} Sekunden Rest und {i
   (w,work,rest,rounds)=>w.set(s=>Object.assign(s.cfg.tabata,{work,rest,rounds})));
 step('Tabata hat {int} Sätze mit {int} Sekunden Rest dazwischen',(w,sets,setRest)=>w.set(s=>Object.assign(s.cfg.tabata,{sets,setRest})));
 step(['AMRAP dauert {int} Minuten','AMRAP dauert {int} Minute'],(w,n)=>w.set(s=>{s.cfg.amrap.dur=n*60}));
+step('Tabata nimmt den Rest nach der letzten Runde mit',w=>w.set(s=>{s.cfg.tabata.lastRest=true}));
 step('AMRAP hat {int} Sätze mit {int} Sekunden Rest dazwischen',(w,sets,setRest)=>w.set(s=>Object.assign(s.cfg.amrap,{sets,setRest})));
 step('EMOM hat {int} Runden zu je {int} Sekunden',(w,rounds,every)=>w.set(s=>Object.assign(s.cfg.emom,{rounds,every})));
 step('For Time hat kein Cap und kein Rundenziel',w=>w.set(s=>Object.assign(s.cfg.fortime,{cap:0,rounds:0})));
@@ -123,6 +124,9 @@ step(['zeigt die Einstellung {string} {string}','die Einstellung {string} zeigt 
   (w,name,v)=>eq(setting(w,name).dataset.value,v,`Einstellung „${name}“`));
 const tapIn=(w,name,label)=>{const root=w.$$(`[data-setting="${name}"],[data-section="${name}"]`).find(x=>w.visible(x));
   ok(root,`Keine Einstellung und kein Bereich „${name}“`);w.button(label.replace(/^-$/,'−'),root).click()};
+step(['ich {string} einschalte','ich {string} ausschalte'],(w,name)=>{const b=setting(w,name).querySelector('[role="switch"]');ok(b,`„${name}“ ist kein Schalter`);b.click()});
+step(['gibt es keine Einstellung {string}','es gibt keine Einstellung {string}'],(w,name)=>
+  ok(![...settingsRoot(w).querySelectorAll(`[data-setting="${name}"]`)].some(x=>w.visible(x)),`Die Einstellung „${name}“ ist zu sehen`));
 step('ich bei {string} auf {string} tippe',(w,name,label)=>tapIn(w,name,label));
 step('ich bei {string} {int}-mal auf {string} tippe',(w,name,n,label)=>{for(let i=0;i<n;i++)tapIn(w,name,label)});
 step('ich bei {string} die Schnellwahl {string} wähle',(w,name,v)=>w.button(v,quick(w,name)).click());

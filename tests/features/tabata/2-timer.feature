@@ -65,6 +65,24 @@ Funktionalität: Tabata – laufende Uhr
       | von     | 2            |
       | Unten   | Satz 2 von 2 |
 
+  Szenario: Mehrere Sätze mit Rest nach der letzten Runde: eine längere Pause, am Ende kein Rest
+    Angenommen der Countdown ist aus
+    Und Tabata ist eingestellt auf 20 Sekunden Work, 10 Sekunden Rest und 2 Runden
+    Und Tabata hat 2 Sätze mit 60 Sekunden Rest dazwischen
+    Und Tabata nimmt den Rest nach der letzten Runde mit
+    Wenn ich "Tabata" starte
+    Dann zeigt die Ablauf-Leiste die Abschnitte "Work 0:20, Rest 0:10, Work 0:20, Rest 1:10, Work 0:20, Rest 0:10, Work 0:20"
+    Wenn 50 Sekunden vergehen
+    Dann zeigt die Uhr:
+      | Anzeige | Wert                 |
+      | Phase   | REST                 |
+      | Zeit    | 1:10                 |
+      | Runde   | 2                    |
+      | von     | 2                    |
+      | Unten   | Rest zwischen Sätzen |
+    Wenn 70 Sekunden vergehen
+    Dann zeigt die Uhr "WORK"
+
   Szenariogrundriss: Ein Tippen pausiert und setzt fort, auch im <Phase>
     Angenommen der Countdown ist aus
     Wenn ich "Tabata" starte

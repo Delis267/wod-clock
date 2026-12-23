@@ -3,7 +3,7 @@ import {store,clone} from './util.js';
 import {MODES} from './workout.js';
 
 export const DEF={mode:'tabata',prep:10,sound:true,theme:'system',
-  cfg:{tabata:{work:20,rest:10,rounds:8,sets:1,setRest:60},amrap:{dur:720,sets:1,setRest:60},emom:{every:60,rounds:10},fortime:{cap:1200,rounds:0}}};
+  cfg:{tabata:{work:20,rest:10,rounds:8,sets:1,setRest:60,lastRest:false},amrap:{dur:720,sets:1,setRest:60},emom:{every:60,rounds:10},fortime:{cap:1200,rounds:0}}};
 
 export const S=clone(DEF);
 (()=>{const s=store.get('s',null);if(!s)return;

@@ -2,6 +2,8 @@
 Funktionalität: Tabata einstellen
   Work und Rest im Wechsel, klassisch 20 Sekunden Work, 10 Sekunden Rest, 8 Runden.
   Mit mehreren Sätzen werden alle Runden wiederholt, dazwischen gibt es Rest zwischen den Sätzen.
+  Der Rest nach der letzten Runde eines Satzes kommt auf Wunsch zum Rest zwischen den Sätzen dazu.
+  Nach dem letzten Satz gibt es nie Rest.
   Die Übersicht zeigt den Ablauf und die Gesamtzeit.
 
   Szenario: Auf einen Blick
@@ -41,6 +43,20 @@ Funktionalität: Tabata einstellen
       | Work                 | 0:20 |
       | Rest                 | 0:10 |
       | Runden               | 8    |
-      | Sätze                | 2    |
-      | Rest zwischen Sätzen | 1:00 |
+      | Sätze                       | 2    |
+      | Rest zwischen Sätzen        | 1:00 |
+      | Rest nach der letzten Runde | aus  |
     Und die Übersicht zeigt "Ablauf · Gesamt 8:40"
+
+  Szenario: Der Rest nach der letzten Runde kommt zum Rest zwischen den Sätzen dazu
+    Angenommen Tabata hat 2 Sätze mit 60 Sekunden Rest dazwischen
+    Wenn ich den Modus "Tabata" wähle
+    Und ich "Rest nach der letzten Runde" einschalte
+    Dann zeigt die Einstellung "Rest nach der letzten Runde" "an"
+    Und die Übersicht zeigt "Ablauf · Gesamt 8:50"
+
+  Szenario: Ohne Rest gibt es nichts mitzunehmen
+    Angenommen Tabata hat 2 Sätze mit 60 Sekunden Rest dazwischen
+    Wenn ich den Modus "Tabata" wähle
+    Und ich "Rest" im Scrollrad auf 0:00 stelle
+    Dann gibt es keine Einstellung "Rest nach der letzten Runde"

@@ -1,7 +1,7 @@
 /* Screen "Timer einstellen" */
 import {$,fmt} from './util.js';
 import {S,save} from './state.js';
-import {MODES,MC,total,notation} from './workout.js';
+import {MODES,MC,total,notation,tabataSetRest} from './workout.js';
 import {FIELDS,openWheel} from './wheel.js';
 
 /* Zeile mit −/+; wird auch im Screen "Gespeichert" genutzt */
@@ -21,7 +21,7 @@ function rftViz(c){
 function timeline(m,c){
   const T=total(m,c);if(!T)return '';let x=0,o='';const W=1000,k=W/T;
   const r=(w,col,op,y=0,h=14)=>{o+=`<rect x="${(x+1).toFixed(1)}" y="${y}" width="${Math.max(1,w*k-2).toFixed(1)}" height="${h}" fill="${col}" fill-opacity="${op}"/>`;x+=w*k};
-  if(m==='tabata')for(let s=0;s<c.sets;s++){for(let i=0;i<c.rounds;i++){r(c.work,'#ff3b2f',1);if(i<c.rounds-1&&c.rest)r(c.rest,'#2fe36a',.8)}if(s<c.sets-1&&c.setRest)r(c.setRest,'#2fe36a',.4,4,6)}
+  if(m==='tabata')for(let s=0;s<c.sets;s++){for(let i=0;i<c.rounds;i++){r(c.work,'#ff3b2f',1);if(i<c.rounds-1&&c.rest)r(c.rest,'#2fe36a',.8)}if(s<c.sets-1&&tabataSetRest(c))r(tabataSetRest(c),'#2fe36a',.4,4,6)}
   if(m==='emom')for(let i=0;i<c.rounds;i++)r(c.every,'#ff3b2f',1);
   if(m==='amrap')for(let i=0;i<c.sets;i++){r(c.dur,'#ff3b2f',1);if(i<c.sets-1&&c.setRest)r(c.setRest,'#2fe36a',.5,4,6)}
   return `<div class="tl" data-overview><div class="r"><span class="lab">${m==='emom'?`${c.rounds} × ${fmt(c.every)}`:'Ablauf'}</span><span class="lab">Gesamt <b>${fmt(T)}</b></span></div><svg viewBox="0 0 ${W} 14" preserveAspectRatio="none" role="img" aria-label="Ablauf, ${fmt(T)} gesamt">${o}</svg></div>`}
@@ -36,7 +36,8 @@ export function renderSetup(){
       <button class="block rest" data-pick="tabata.rest" data-setting="Rest" data-value="${fmt(c.rest)}"><span class="k"><i class="dot"></i>Rest</span><span class="v">${fmt(c.rest)}</span></button></div>
       <div style="margin:0 -14px">${stepper('tabata.rounds','Runden',c.rounds)}</div></div>
       <div class="card">${stepper('tabata.sets','Sätze',c.sets,'Alle Runden noch einmal')}
-      ${c.sets>1?`<button class="rowx" data-pick="tabata.setRest" data-setting="Rest zwischen Sätzen" data-value="${fmt(c.setRest)}"><span style="display:flex;align-items:center;gap:8px"><i class="dot" style="background:var(--grn);opacity:.55"></i>Rest zwischen Sätzen</span><span class="val">${fmt(c.setRest)}</span></button>`:''}</div>
+      ${c.sets>1?`<button class="rowx" data-pick="tabata.setRest" data-setting="Rest zwischen Sätzen" data-value="${fmt(c.setRest)}"><span style="display:flex;align-items:center;gap:8px"><i class="dot" style="background:var(--grn);opacity:.55"></i>Rest zwischen Sätzen</span><span class="val">${fmt(c.setRest)}</span></button>`:''}
+      ${c.sets>1&&c.rest?`<div class="rowx" data-setting="Rest nach der letzten Runde" data-value="${c.lastRest?'an':'aus'}"><span>Rest nach der letzten Runde<small>+${fmt(c.rest)} → ${fmt(c.setRest+c.rest)} Pause zwischen Sätzen</small></span><button class="sw" role="switch" data-sw="tabata.lastRest" aria-checked="${!!c.lastRest}" aria-label="Rest nach der letzten Runde"></button></div>`:''}</div>
       ${timeline(m,c)}`}
   if(m==='amrap'){
     h=bigCard('amrap.dur','So viele Runden wie möglich in',fmt(c.dur),'Antippen zum Ändern')+
@@ -69,4 +70,5 @@ $('#body').onclick=e=>{
   if(d.step){const[m,f]=d.step.split('.');const c=S.cfg[m];const min=(m==='fortime'&&f==='rounds')?0:1,max=f==='sets'?10:99;
     c[f]=Math.max(min,Math.min(max,c[f]+(+d.d)));save();renderSetup()}
   if(d.quick){const[m,f]=d.quick.split('.');S.cfg[m][f]=+d.v;save();renderSetup()}
+  if(d.sw){const[m,f]=d.sw.split('.');S.cfg[m][f]=!S.cfg[m][f];save();renderSetup()}
 };
