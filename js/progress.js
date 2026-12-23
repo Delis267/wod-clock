@@ -14,7 +14,8 @@ export function progModel(m,c,seg){
     if(c.cap)return {kind:'time',blocks:Array.from({length:c.rounds||1},()=>({k:'work',dur:c.cap/(c.rounds||1)})),total:c.cap};
     if(c.rounds)return {kind:'rounds',blocks:Array.from({length:c.rounds},()=>({k:'work',dur:1})),total:c.rounds};
     return null}
-  const blocks=seg.filter(s=>s.k!=='prep').map(s=>({k:s.k,dur:s.dur}));
+  /* mitgenommener Rest (lead) als eigener Rest-Block vor der Satzpause, damit man ihn sieht */
+  const blocks=seg.filter(s=>s.k!=='prep').flatMap(s=>s.lead?[{k:'rest',dur:s.lead},{k:s.k,dur:s.dur-s.lead}].filter(b=>b.dur>0):[{k:s.k,dur:s.dur}]);
   return {kind:'time',blocks,total:blocks.reduce((a,b)=>a+b.dur,0)}}
 
 export function progSVG(p){

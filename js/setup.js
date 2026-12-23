@@ -1,7 +1,7 @@
 /* Screen "Timer einstellen" */
 import {$,fmt} from './util.js';
 import {S,save} from './state.js';
-import {MODES,MC,total,notation,tabataSetRest} from './workout.js';
+import {MODES,MC,total,notation} from './workout.js';
 import {FIELDS,openWheel} from './wheel.js';
 
 /* Zeile mit −/+; wird auch im Screen "Gespeichert" genutzt */
@@ -21,7 +21,7 @@ function rftViz(c){
 function timeline(m,c){
   const T=total(m,c);if(!T)return '';let x=0,o='';const W=1000,k=W/T;
   const r=(w,col,op,y=0,h=14)=>{o+=`<rect x="${(x+1).toFixed(1)}" y="${y}" width="${Math.max(1,w*k-2).toFixed(1)}" height="${h}" fill="${col}" fill-opacity="${op}"/>`;x+=w*k};
-  if(m==='tabata')for(let s=0;s<c.sets;s++){for(let i=0;i<c.rounds;i++){r(c.work,'#ff3b2f',1);if(i<c.rounds-1&&c.rest)r(c.rest,'#2fe36a',.8)}if(s<c.sets-1&&tabataSetRest(c))r(tabataSetRest(c),'#2fe36a',.4,4,6)}
+  if(m==='tabata')for(let s=0;s<c.sets;s++){for(let i=0;i<c.rounds;i++){r(c.work,'#ff3b2f',1);if(i<c.rounds-1&&c.rest)r(c.rest,'#2fe36a',.8)}if(s<c.sets-1){if(c.lastRest&&c.rest)r(c.rest,'#2fe36a',.8);if(c.setRest)r(c.setRest,'#2fe36a',.4,4,6)}}
   if(m==='emom')for(let i=0;i<c.rounds;i++)r(c.every,'#ff3b2f',1);
   if(m==='amrap')for(let i=0;i<c.sets;i++){r(c.dur,'#ff3b2f',1);if(i<c.sets-1&&c.setRest)r(c.setRest,'#2fe36a',.5,4,6)}
   return `<div class="tl" data-overview><div class="r"><span class="lab">${m==='emom'?`${c.rounds} × ${fmt(c.every)}`:'Ablauf'}</span><span class="lab">Gesamt <b>${fmt(T)}</b></span></div><svg viewBox="0 0 ${W} 14" preserveAspectRatio="none" role="img" aria-label="Ablauf, ${fmt(T)} gesamt">${o}</svg></div>`}

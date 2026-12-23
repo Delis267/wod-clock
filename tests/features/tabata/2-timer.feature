@@ -71,7 +71,7 @@ Funktionalität: Tabata – laufende Uhr
     Und Tabata hat 2 Sätze mit 60 Sekunden Rest dazwischen
     Und Tabata nimmt den Rest nach der letzten Runde mit
     Wenn ich "Tabata" starte
-    Dann zeigt die Ablauf-Leiste die Abschnitte "Work 0:20, Rest 0:10, Work 0:20, Rest 1:10, Work 0:20, Rest 0:10, Work 0:20"
+    Dann zeigt die Ablauf-Leiste die Abschnitte "Work 0:20, Rest 0:10, Work 0:20, Rest 0:10, Rest 1:00, Work 0:20, Rest 0:10, Work 0:20"
     Wenn 50 Sekunden vergehen
     Dann zeigt die Uhr:
       | Anzeige | Wert                 |

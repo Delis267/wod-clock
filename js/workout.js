@@ -25,10 +25,11 @@ export function detail(m,c){
   if(m==='emom')return `${fmt(total(m,c))} gesamt`;
   return c.cap?`Cap ${c.cap%60===0?c.cap/60:fmt(c.cap)}`:'ohne Cap'}
 
-/* Ablauf als Liste von Segmenten: prep, work, rest, setrest */
+/* Ablauf als Liste von Segmenten: prep, work, rest, setrest.
+   lead: so viele Sekunden am Anfang einer Satzpause sind der mitgenommene Rest (nur für die Darstellung) */
 export function build(m,c,prep){const seg=[];if(prep)seg.push({k:'prep',dur:prep});
   if(m==='tabata')for(let s=1;s<=c.sets;s++){for(let r=1;r<=c.rounds;r++){seg.push({k:'work',dur:c.work,r,set:s});if(r<c.rounds&&c.rest)seg.push({k:'rest',dur:c.rest,r,set:s})}
-    if(s<c.sets&&tabataSetRest(c))seg.push({k:'setrest',dur:tabataSetRest(c),r:c.rounds,set:s})}
+    if(s<c.sets&&tabataSetRest(c))seg.push({k:'setrest',dur:tabataSetRest(c),lead:c.lastRest?c.rest:0,r:c.rounds,set:s})}
   if(m==='emom')for(let r=1;r<=c.rounds;r++)seg.push({k:'work',dur:c.every,r});
   if(m==='amrap')for(let s=1;s<=c.sets;s++){seg.push({k:'work',dur:c.dur,set:s});if(s<c.sets&&c.setRest)seg.push({k:'setrest',dur:c.setRest,set:s})}
   if(m==='fortime')seg.push({k:'work',dur:c.cap||Infinity,up:true});
