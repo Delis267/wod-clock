@@ -4,9 +4,9 @@ import {S,save} from './state.js';
 import {MODES,MC,total,notation,tabataLastRest} from './workout.js';
 import {FIELDS,openWheel} from './wheel.js';
 
-/* Zeile mit −/+; wird auch im Screen "Gespeichert" genutzt */
-export function stepper(key,label,val,sub,show){
-  return `<div class="rowx" data-setting="${label}" data-value="${show??val}"><span>${label}${sub?`<small>${sub}</small>`:''}</span><span class="stp">
+/* Zeile mit −/+ */
+export function stepper(key,label,val,show){
+  return `<div class="rowx" data-setting="${label}" data-value="${show??val}"><span>${label}</span><span class="stp">
   <button data-step="${key}" data-d="-1" aria-label="${label} weniger">−</button><span class="val num">${show??val}</span>
   <button data-step="${key}" data-d="1" aria-label="${label} mehr">+</button></span></div>`}
 function chips(key,vals,cur){
@@ -35,14 +35,14 @@ export function renderSetup(){
       <div class="blocks"><button class="block" data-pick="tabata.work" data-setting="Work" data-value="${fmt(c.work)}"><span class="k"><i class="dot"></i>Work</span><span class="v">${fmt(c.work)}</span></button>
       <button class="block rest" data-pick="tabata.rest" data-setting="Rest" data-value="${fmt(c.rest)}"><span class="k"><i class="dot"></i>Rest</span><span class="v">${fmt(c.rest)}</span></button></div>
       <div style="margin:0 -14px">${stepper('tabata.rounds','Runden',c.rounds)}</div></div>
-      <div class="card">${stepper('tabata.sets','Sätze',c.sets,'Alle Runden noch einmal')}
+      <div class="card">${stepper('tabata.sets','Sätze',c.sets)}
       ${c.sets>1?`<button class="rowx" data-pick="tabata.setRest" data-setting="Rest zwischen Sätzen" data-value="${fmt(c.setRest)}"><span style="display:flex;align-items:center;gap:8px"><i class="dot" style="background:var(--grn);opacity:.55"></i>Rest zwischen Sätzen</span><span class="val">${fmt(c.setRest)}</span></button>`:''}
       ${c.sets>1&&c.rest?`<div class="rowx" data-setting="Rest nach jeder Runde" data-value="${c.noLastRest?'aus':'an'}"><span>Rest nach jeder Runde</span><button class="sw" role="switch" data-sw="tabata.noLastRest" aria-checked="${!c.noLastRest}" aria-label="Rest nach jeder Runde"></button></div>`:''}</div>
       ${timeline(m,c)}`}
   if(m==='amrap'){
     h=bigCard('amrap.dur','So viele Runden wie möglich in',fmt(c.dur),'Antippen zum Ändern')+
       chips('amrap.dur',[[300,'5 min'],[600,'10 min'],[720,'12 min'],[900,'15 min'],[1200,'20 min']],c.dur)+
-      `<div class="card">${stepper('amrap.sets','Sätze',c.sets,'Mehrere AMRAPs mit Rest dazwischen')}
+      `<div class="card">${stepper('amrap.sets','Sätze',c.sets)}
       ${c.sets>1?`<button class="rowx" data-pick="amrap.setRest" data-setting="Rest zwischen Sätzen" data-value="${fmt(c.setRest)}"><span style="display:flex;align-items:center;gap:8px"><i class="dot" style="background:var(--grn);opacity:.55"></i>Rest zwischen Sätzen</span><span class="val">${fmt(c.setRest)}</span></button>`:''}</div>`+
       (c.sets>1?timeline(m,c):'')}
   if(m==='emom'){
@@ -52,7 +52,7 @@ export function renderSetup(){
   if(m==='fortime'){
     h=bigCard('fortime.cap','Time Cap',c.cap?fmt(c.cap):'ohne',c.cap?'Uhr läuft hoch und stoppt spätestens hier':'Uhr läuft hoch, bis du Fertig tippst')+
       chips('fortime.cap',[[0,'Ohne'],[600,'10'],[900,'15'],[1200,'20'],[1800,'30']],c.cap)+
-      `<div class="card">${stepper('fortime.rounds','Runden',c.rounds,'Optional. Stoppt nach der letzten Runde',c.rounds||'offen')}</div>`+rftViz(c)}
+      `<div class="card">${stepper('fortime.rounds','Runden',c.rounds,c.rounds||'offen')}</div>`+rftViz(c)}
   $('#body').innerHTML=h;
   /* Countdown vor dem Start: gehört zum Starten, deshalb unten direkt unter dem Start-Knopf; gilt für alle Modi */
   $('#cdRow').innerHTML=`<span class="k"><i class="dot"></i>Countdown</span><span class="mini" role="group" aria-label="Countdown vor dem Start">${PREP.map(v=>`<button data-prep="${v}" aria-pressed="${S.prep===v}">${v} s</button>`).join('')}</span>`;
