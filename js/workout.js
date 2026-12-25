@@ -6,7 +6,8 @@ export const MC={fortime:'#3b82f6',amrap:'#ff8a1f',emom:'#8b5cf6',tabata:'#1fc8c
 
 /* AMRAP und For Time zählen Runden per Tippen */
 export const lapMode=m=>m==='amrap'||m==='fortime';
-export const keyOf=(m,c)=>m+':'+JSON.stringify(c);
+/* ausgeschaltete Schalter (false) zählen nicht: so bleibt ein Timer aus einer älteren Version, der das Feld noch nicht kennt, derselbe */
+export const keyOf=(m,c)=>m+':'+JSON.stringify(c,(k,v)=>v===false?undefined:v);
 
 /* Tabata: Pause zwischen zwei Sätzen; mit lastRest kommt der Rest nach der letzten Runde dazu (eine durchgehende Pause) */
 export const tabataSetRest=c=>c.setRest+(c.lastRest?c.rest:0);

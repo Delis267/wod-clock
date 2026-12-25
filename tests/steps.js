@@ -76,6 +76,9 @@ step('For Time hat {int} Runden als Ziel und kein Cap',(w,rounds)=>w.set(s=>Obje
 step('der Verlauf enthält {int} Workouts',(w,n)=>{w.set(()=>{});w.store.hist=Array.from({length:n},(_,i)=>({mode:'emom',cfg:{every:60,rounds:5+i}}))});
 step('die Ergebnisliste enthält {int} Workouts',(w,n)=>{w.set(()=>{});
   w.store.results=Array.from({length:n},(_,i)=>({mode:'emom',cfg:{every:60,rounds:5+i},at:Date.now()-(i+1)*864e5,res:[],work:300+60*i}))});
+/* gespeichert vor dem Schalter „Rest nach der letzten Runde“: ohne das Feld lastRest */
+step('ein klassisches Tabata steht aus einer älteren Version im Verlauf und bei den Favoriten',w=>{w.set(()=>{});
+  const e={mode:'tabata',cfg:{work:20,rest:10,rounds:8,sets:1,setRest:60}};w.store.hist=[e];w.store.fav=[e]});
 step('es gibt {int} Favoriten',(w,n)=>{w.set(()=>{});w.store.fav=Array.from({length:n},(_,i)=>({mode:'amrap',cfg:{dur:300+60*i,sets:1,setRest:60}}))});
 step('ich habe schon {int} Workouts geschafft',(w,n)=>{w.set(()=>{});w.store.count=n});
 
@@ -124,7 +127,7 @@ step(['zeigt die Einstellung {string} {string}','die Einstellung {string} zeigt 
   (w,name,v)=>eq(setting(w,name).dataset.value,v,`Einstellung „${name}“`));
 const tapIn=(w,name,label)=>{const root=w.$$(`[data-setting="${name}"],[data-section="${name}"]`).find(x=>w.visible(x));
   ok(root,`Keine Einstellung und kein Bereich „${name}“`);w.button(label.replace(/^-$/,'−'),root).click()};
-step(['ich {string} einschalte','ich {string} ausschalte'],(w,name)=>{const b=setting(w,name).querySelector('[role="switch"]');ok(b,`„${name}“ ist kein Schalter`);b.click()});
+step('ich {string} einschalte',(w,name)=>{const b=setting(w,name).querySelector('[role="switch"]');ok(b,`„${name}“ ist kein Schalter`);b.click()});
 step(['gibt es keine Einstellung {string}','es gibt keine Einstellung {string}'],(w,name)=>
   ok(![...settingsRoot(w).querySelectorAll(`[data-setting="${name}"]`)].some(x=>w.visible(x)),`Die Einstellung „${name}“ ist zu sehen`));
 step('ich bei {string} auf {string} tippe',(w,name,label)=>tapIn(w,name,label));

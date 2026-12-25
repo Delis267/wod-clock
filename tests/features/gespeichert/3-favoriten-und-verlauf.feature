@@ -23,6 +23,16 @@ Funktionalität: Gespeichert – Favoriten und Verlauf
     Und ich auf "Favoriten und Verlauf" tippe
     Dann lautet der Verlauf "EMOM 6, EMOM 5, EMOM 7"
 
+  Szenario: Ein Tabata aus einer älteren Version gilt als derselbe Timer
+    Angenommen der Countdown ist aus
+    Und ein klassisches Tabata steht aus einer älteren Version im Verlauf und bei den Favoriten
+    Wenn ich "Tabata" starte
+    Und ich auf "Beenden" tippe
+    Und ich auf "Beenden" tippe
+    Und ich auf "Favoriten und Verlauf" tippe
+    Dann lautet der Verlauf "Tabata"
+    Und "Tabata" ist im Verlauf als Favorit markiert
+
   Szenario: Der Verlauf behält nur die letzten 10 Timer
     Angenommen der Countdown ist aus
     Und der Verlauf enthält 10 Workouts
