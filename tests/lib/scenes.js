@@ -16,12 +16,17 @@
   function start(mode){[...document.querySelectorAll('#modes button')].find(b=>b.textContent===mode).click();$('#start').click()}
 
   const SCENES={
-    einstellen:{s:{mode:'tabata',cfg:{tabata:{sets:2}}}},
+    /* Einstellungs-Screens, einer pro Modus */
+    'einstellen-fortime':{s:{mode:'fortime',cfg:{fortime:{cap:1200,rounds:5}}}},
+    'einstellen-amrap':{s:{mode:'amrap',cfg:{amrap:{sets:2}}}},
+    'einstellen-emom':{s:{mode:'emom'}},
+    'einstellen-tabata':{s:{mode:'tabata',cfg:{tabata:{sets:2}}}},
     'for-time':{s:{mode:'fortime',cfg:{fortime:{cap:0,rounds:5}}},run(){start('For Time');laps(['2:08','4:12','6:19'],'6:42')}},
     'amrap-quer':{s:{mode:'amrap'},run(){start('AMRAP');laps(['1:05','2:19','3:17'],'3:43')}},
     amrap:{s:{mode:'amrap'},run(){start('AMRAP');laps(['1:48','3:41','5:30'],'6:12')}},
     emom:{s:{mode:'emom'},run(){start('EMOM');tick(3*60+37)}},
-    tabata:{s:{mode:'tabata'},run(){start('Tabata');tick(2*30+20+4)}},
+    /* Tabata mit 2 Sätzen in der Pause zwischen den Sätzen: Rest der letzten Runde + Rest zwischen Sätzen in der Ablauf-Leiste */
+    tabata:{s:{mode:'tabata',cfg:{tabata:{sets:2}}},run(){start('Tabata');tick(8*20+7*10+15)}},
     ergebnis:{s:{mode:'amrap',cfg:{amrap:{dur:600}}},run(){start('AMRAP');laps(['1:52','3:51','5:58','8:02'],'10:00')}},
     ergebnisse:{s:{},store:{count:24,results:[
       {mode:'fortime',cfg:{cap:0,rounds:5},at:FIXED-36e5,res:[{el:612,laps:5,times:[118,239,358,484,612]}],work:612},

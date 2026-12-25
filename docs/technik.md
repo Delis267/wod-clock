@@ -112,7 +112,11 @@ node tests/screenshots.js ergebnis    # nur Bilder mit „ergebnis“ im Namen
 
 Jedes Bild ist eine Szene in `tests/lib/scenes.js`: Einstellungen setzen, die App mit der simulierten Uhr bedienen,
 fotografieren (iPhone-Größe, Dunkelmodus). Datum und Uhrzeit sind fest, deshalb bleiben die Bilder gleich, solange
-sich die Oberfläche nicht ändert. Ein neues Bild braucht eine Szene in `scenes.js` und einen Eintrag in `SHOTS` in
+sich die Oberfläche nicht ändert.
+
+Chrome rendert die Leuchteffekte der LED-Ziffern nicht immer pixelgleich. Damit dieses Rauschen keine neuen Bilder
+erzeugt, ersetzt ein neues Bild das vorhandene nur, wenn es sich sichtbar unterscheidet: `tests/lib/png.js` vergleicht
+beide in 4×4-Blöcken, Rauschen bleibt darunter, ein geänderter Text oder eine andere Ziffer nicht. Ein neues Bild braucht eine Szene in `scenes.js` und einen Eintrag in `SHOTS` in
 `tests/screenshots.js`.
 
 In jedem Pull Request erzeugt der Job `test` in `.github/workflows/pages.yml` die Bilder direkt nach den Specs neu,
