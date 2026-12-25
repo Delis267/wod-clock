@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="screenshots/einstellen.png" width="220" alt="Timer einstellen">
+  <img src="screenshots/einstellen-tabata.png" width="220" alt="Timer einstellen">
   &nbsp;
   <img src="screenshots/ergebnis.png" width="220" alt="Ergebnis mit Rundenzeiten">
   &nbsp;
@@ -35,39 +35,58 @@
 
 ## Die vier Modi
 
+So werden sie eingestellt:
+
 <table>
   <tr>
-    <td width="190"><img src="screenshots/for-time.png" width="170" alt="For Time"></td>
+    <th>For Time</th><th>AMRAP</th><th>EMOM</th><th>Tabata</th>
+  </tr>
+  <tr>
+    <td><img src="screenshots/einstellen-fortime.png" width="180" alt="For Time einstellen"></td>
+    <td><img src="screenshots/einstellen-amrap.png" width="180" alt="AMRAP einstellen"></td>
+    <td><img src="screenshots/einstellen-emom.png" width="180" alt="EMOM einstellen"></td>
+    <td><img src="screenshots/einstellen-tabata.png" width="180" alt="Tabata einstellen"></td>
+  </tr>
+</table>
+
+Und so läuft die Uhr:
+
+<table>
+  <tr>
+    <td width="190"><img src="screenshots/for-time.png" width="170" alt="For Time läuft"></td>
     <td>
       <h3>For Time</h3>
-      Die Uhr läuft hoch, bis du fertig bist. Tippen zählt eine Runde, die Liste zeigt jede Zwischenzeit,
-      die schnellste Runde ist markiert. Optional mit Time Cap und Rundenziel (z. B. 5 RFT).
-      Ohne Ziel beendest du mit „Fertig“, mit Bestätigung gegen versehentliches Tippen.
+      Die Uhr läuft hoch. <b>Tippen auf die Uhr zählt eine Runde</b>, darunter stehen alle Zwischenzeiten,
+      die schnellste Runde ist markiert. Mit Rundenziel (z. B. 5 RFT) <b>endet das Workout automatisch</b>
+      nach der letzten Runde, sonst mit „Fertig“. Mit Time Cap zeigt die Leiste unten den Weg bis zum Cap,
+      mit Rundenziel zusätzlich das Soll-Tempo: Cap geteilt durch die Runden.
     </td>
   </tr>
   <tr>
-    <td width="190"><img src="screenshots/amrap.png" width="170" alt="AMRAP"></td>
+    <td width="190"><img src="screenshots/amrap.png" width="170" alt="AMRAP läuft"></td>
     <td>
       <h3>AMRAP</h3>
-      So viele Runden wie möglich in fester Zeit. Die Uhr läuft herunter, Tippen zählt eine Runde.
-      Dauer frei wählbar, optional mehrere Sätze mit Rest dazwischen.
+      So viele Runden wie möglich: Die Uhr läuft herunter, <b>Tippen zählt eine Runde</b>, mit Zwischenzeit
+      für jede Runde. Optional mehrere Sätze mit Rest dazwischen. Jede Runde erscheint als Strich in der
+      Leiste unten, so siehst du, ob du langsamer wirst.
     </td>
   </tr>
   <tr>
-    <td width="190"><img src="screenshots/emom.png" width="170" alt="EMOM"></td>
+    <td width="190"><img src="screenshots/emom.png" width="170" alt="EMOM läuft"></td>
     <td>
       <h3>EMOM</h3>
-      Jede Runde startet im gewählten Intervall, was übrig bleibt, ist dein Rest.
-      Auch als E2MOM, E3MOM und so weiter. Die Uhr zeigt Runde und verbleibende Gesamtzeit.
+      Jede Runde startet im gewählten Intervall, was übrig bleibt, ist dein Rest. Auch als E2MOM, E3MOM
+      und so weiter. Die Uhr zeigt Runde und verbleibende Gesamtzeit, die Leiste einen Block pro Intervall.
     </td>
   </tr>
   <tr>
-    <td width="190"><img src="screenshots/tabata.png" width="170" alt="Tabata"></td>
+    <td width="190"><img src="screenshots/tabata.png" width="170" alt="Tabata läuft"></td>
     <td>
       <h3>Tabata</h3>
-      Work und Rest im Wechsel, Rot und Grün schon von weitem zu erkennen.
-      Work, Rest, Runden und Sätze einstellbar, Standard ist klassisch 20/10 × 8.
-      Bei mehreren Sätzen hat auch die letzte Runde eines Satzes ihren Rest vor der Pause zwischen den Sätzen, abschaltbar.
+      Work und Rest im Wechsel, Rot und Grün schon von weitem zu erkennen. Standard ist klassisch 20/10 × 8,
+      optional mehrere Sätze mit Rest dazwischen. Der <b>Ablauf</b> zeigt schon beim Einstellen das Verhältnis
+      von Work zu Rest, in der Uhr läuft dieselbe Leiste mit. „Rest nach jeder Runde“ gibt auch der letzten
+      Runde eines Satzes ihren Rest vor der Pause zwischen den Sätzen, abschaltbar.
     </td>
   </tr>
 </table>

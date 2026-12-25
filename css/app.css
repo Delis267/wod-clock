@@ -50,7 +50,6 @@ h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.01em}
 .block .v{font-size:38px}
 .rowx{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 14px;gap:10px;width:100%;text-align:left;font-size:16px}
 .rowx+.rowx{box-shadow:inset 0 1px 0 var(--sep)}
-.rowx small{display:block;font-size:13px;color:var(--sub)}
 .rowx .val{font-family:var(--cond);font-weight:600;font-size:28px;font-variant-numeric:tabular-nums}
 .stp{display:flex;align-items:center;gap:10px}
 .stp button{width:40px;height:40px;border-radius:4px;background:var(--key);font-size:22px;line-height:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
@@ -59,11 +58,13 @@ h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.01em}
 .big{width:100%;border-radius:4px;padding:16px 18px 12px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .big .v{font-size:clamp(84px,26vw,118px);font-weight:700}
 .big .t{font-size:15px;color:var(--sub)}
-.big .h{font-size:14px;color:var(--faint)}
 .chips{display:grid;gap:6px}
 .chips button{height:40px;border-radius:2px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);color:var(--sub);font-family:var(--cond);font-size:18px;font-weight:600}
 .chips button[aria-pressed=true]{background:var(--segon);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--text)}
 .tl{display:flex;flex-direction:column;gap:7px;padding:0 2px}
+/* Übersicht (Ablauf/Gesamt) unten über dem Start-Knopf, in jedem Modus auf derselben Höhe; ist es eng, folgt sie einfach den Einstellungen */
+#body{flex:1 0 auto}
+#body>[data-overview]{margin-top:auto}
 .tl .r{display:flex;justify-content:space-between;align-items:baseline}
 .tl b{font-family:var(--cond);font-size:24px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
 .tl svg{width:100%;height:20px;display:block}
