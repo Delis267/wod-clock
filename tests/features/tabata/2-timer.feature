@@ -35,12 +35,13 @@ Funktionalität: Tabata – laufende Uhr
     Und der Rundenzähler zeigt 2
     Und die Ablauf-Leiste steht bei 0:30 von 3:50
 
-  Szenario: Mehrere Sätze: Rest zwischen den Sätzen
+  Szenario: Mehrere Sätze: Rest der letzten Runde und Rest zwischen den Sätzen als eine Pause, am Ende kein Rest
     Angenommen der Countdown ist aus
     Und Tabata ist eingestellt auf 20 Sekunden Work, 10 Sekunden Rest und 2 Runden
     Und Tabata hat 2 Sätze mit 60 Sekunden Rest dazwischen
     Wenn ich "Tabata" starte
     Dann lautet der Titel "2 × 20/10 × 2"
+    Und die Ablauf-Leiste zeigt die Abschnitte "Work 0:20, Rest 0:10, Work 0:20, Rest 0:10, Rest 1:00, Work 0:20, Rest 0:10, Work 0:20"
     Und die Uhr zeigt:
       | Anzeige | Wert         |
       | Phase   | WORK         |
@@ -52,11 +53,11 @@ Funktionalität: Tabata – laufende Uhr
     Dann zeigt die Uhr:
       | Anzeige | Wert                 |
       | Phase   | REST                 |
-      | Zeit    | 1:00                 |
+      | Zeit    | 1:10                 |
       | Runde   | 2                    |
       | von     | 2                    |
       | Unten   | Rest zwischen Sätzen |
-    Wenn 60 Sekunden vergehen
+    Wenn 70 Sekunden vergehen
     Dann zeigt die Uhr:
       | Anzeige | Wert         |
       | Phase   | WORK         |
@@ -64,6 +65,17 @@ Funktionalität: Tabata – laufende Uhr
       | Runde   | 1            |
       | von     | 2            |
       | Unten   | Satz 2 von 2 |
+
+  Szenario: Ohne Rest nach jeder Runde beginnt der Rest zwischen den Sätzen direkt
+    Angenommen der Countdown ist aus
+    Und Tabata ist eingestellt auf 20 Sekunden Work, 10 Sekunden Rest und 2 Runden
+    Und Tabata hat 2 Sätze mit 60 Sekunden Rest dazwischen
+    Und bei Tabata ist „Rest nach jeder Runde“ aus
+    Wenn ich "Tabata" starte
+    Dann zeigt die Ablauf-Leiste die Abschnitte "Work 0:20, Rest 0:10, Work 0:20, Rest 1:00, Work 0:20, Rest 0:10, Work 0:20"
+    Wenn 50 Sekunden vergehen
+    Dann zeigt die Uhr "REST"
+    Und die Uhr zeigt die Zeit 1:00
 
   Szenariogrundriss: Ein Tippen pausiert und setzt fort, auch im <Phase>
     Angenommen der Countdown ist aus

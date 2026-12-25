@@ -67,6 +67,7 @@
       <h3>Tabata</h3>
       Work und Rest im Wechsel, Rot und Grün schon von weitem zu erkennen.
       Work, Rest, Runden und Sätze einstellbar, Standard ist klassisch 20/10 × 8.
+      Bei mehreren Sätzen hat auch die letzte Runde eines Satzes ihren Rest vor der Pause zwischen den Sätzen, abschaltbar.
     </td>
   </tr>
 </table>
