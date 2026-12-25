@@ -2,7 +2,8 @@
 Funktionalität: Tabata einstellen
   Work und Rest im Wechsel, klassisch 20 Sekunden Work, 10 Sekunden Rest, 8 Runden.
   Mit mehreren Sätzen werden alle Runden wiederholt, dazwischen gibt es Rest zwischen den Sätzen.
-  Der Rest nach der letzten Runde eines Satzes kommt auf Wunsch zum Rest zwischen den Sätzen dazu.
+  Jede Runde hat ihren Rest, auch die letzte eines Satzes: Er kommt vor den Rest zwischen den Sätzen.
+  Mit „Rest nach jeder Runde“ aus beginnt der Rest zwischen den Sätzen direkt nach der letzten Runde.
   Nach dem letzten Satz gibt es nie Rest.
   Die Übersicht zeigt den Ablauf und die Gesamtzeit.
 
@@ -39,24 +40,24 @@ Funktionalität: Tabata einstellen
     Wenn ich den Modus "Tabata" wähle
     Und ich bei "Sätze" auf "+" tippe
     Dann gibt es diese Einstellungen:
-      | Einstellung          | Wert |
-      | Work                 | 0:20 |
-      | Rest                 | 0:10 |
-      | Runden               | 8    |
-      | Sätze                       | 2    |
-      | Rest zwischen Sätzen        | 1:00 |
-      | Rest nach der letzten Runde | aus  |
-    Und die Übersicht zeigt "Ablauf · Gesamt 8:40"
-
-  Szenario: Der Rest nach der letzten Runde kommt zum Rest zwischen den Sätzen dazu
-    Angenommen Tabata hat 2 Sätze mit 60 Sekunden Rest dazwischen
-    Wenn ich den Modus "Tabata" wähle
-    Und ich "Rest nach der letzten Runde" einschalte
-    Dann zeigt die Einstellung "Rest nach der letzten Runde" "an"
+      | Einstellung           | Wert |
+      | Work                  | 0:20 |
+      | Rest                  | 0:10 |
+      | Runden                | 8    |
+      | Sätze                 | 2    |
+      | Rest zwischen Sätzen  | 1:00 |
+      | Rest nach jeder Runde | an   |
     Und die Übersicht zeigt "Ablauf · Gesamt 8:50"
 
-  Szenario: Ohne Rest gibt es nichts mitzunehmen
+  Szenario: Ohne Rest nach jeder Runde fällt der Rest vor dem Rest zwischen den Sätzen weg
+    Angenommen Tabata hat 2 Sätze mit 60 Sekunden Rest dazwischen
+    Wenn ich den Modus "Tabata" wähle
+    Und ich "Rest nach jeder Runde" ausschalte
+    Dann zeigt die Einstellung "Rest nach jeder Runde" "aus"
+    Und die Übersicht zeigt "Ablauf · Gesamt 8:40"
+
+  Szenario: Ohne Rest gibt es keinen Schalter dafür
     Angenommen Tabata hat 2 Sätze mit 60 Sekunden Rest dazwischen
     Wenn ich den Modus "Tabata" wähle
     Und ich "Rest" im Scrollrad auf 0:00 stelle
-    Dann gibt es keine Einstellung "Rest nach der letzten Runde"
+    Dann gibt es keine Einstellung "Rest nach jeder Runde"

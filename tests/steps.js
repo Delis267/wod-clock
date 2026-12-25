@@ -65,7 +65,7 @@ step('Tabata ist eingestellt auf {int} Sekunden Work, {int} Sekunden Rest und {i
   (w,work,rest,rounds)=>w.set(s=>Object.assign(s.cfg.tabata,{work,rest,rounds})));
 step('Tabata hat {int} Sätze mit {int} Sekunden Rest dazwischen',(w,sets,setRest)=>w.set(s=>Object.assign(s.cfg.tabata,{sets,setRest})));
 step(['AMRAP dauert {int} Minuten','AMRAP dauert {int} Minute'],(w,n)=>w.set(s=>{s.cfg.amrap.dur=n*60}));
-step('Tabata nimmt den Rest nach der letzten Runde mit',w=>w.set(s=>{s.cfg.tabata.lastRest=true}));
+step('bei Tabata ist „Rest nach jeder Runde“ aus',w=>w.set(s=>{s.cfg.tabata.noLastRest=true}));
 step('AMRAP hat {int} Sätze mit {int} Sekunden Rest dazwischen',(w,sets,setRest)=>w.set(s=>Object.assign(s.cfg.amrap,{sets,setRest})));
 step('EMOM hat {int} Runden zu je {int} Sekunden',(w,rounds,every)=>w.set(s=>Object.assign(s.cfg.emom,{rounds,every})));
 step('For Time hat kein Cap und kein Rundenziel',w=>w.set(s=>Object.assign(s.cfg.fortime,{cap:0,rounds:0})));
@@ -76,7 +76,7 @@ step('For Time hat {int} Runden als Ziel und kein Cap',(w,rounds)=>w.set(s=>Obje
 step('der Verlauf enthält {int} Workouts',(w,n)=>{w.set(()=>{});w.store.hist=Array.from({length:n},(_,i)=>({mode:'emom',cfg:{every:60,rounds:5+i}}))});
 step('die Ergebnisliste enthält {int} Workouts',(w,n)=>{w.set(()=>{});
   w.store.results=Array.from({length:n},(_,i)=>({mode:'emom',cfg:{every:60,rounds:5+i},at:Date.now()-(i+1)*864e5,res:[],work:300+60*i}))});
-/* gespeichert vor dem Schalter „Rest nach der letzten Runde“: ohne das Feld lastRest */
+/* gespeichert vor dem Schalter „Rest nach jeder Runde“: ohne das Feld noLastRest */
 step('ein klassisches Tabata steht aus einer älteren Version im Verlauf und bei den Favoriten',w=>{w.set(()=>{});
   const e={mode:'tabata',cfg:{work:20,rest:10,rounds:8,sets:1,setRest:60}};w.store.hist=[e];w.store.fav=[e]});
 step('es gibt {int} Favoriten',(w,n)=>{w.set(()=>{});w.store.fav=Array.from({length:n},(_,i)=>({mode:'amrap',cfg:{dur:300+60*i,sets:1,setRest:60}}))});
@@ -127,7 +127,7 @@ step(['zeigt die Einstellung {string} {string}','die Einstellung {string} zeigt 
   (w,name,v)=>eq(setting(w,name).dataset.value,v,`Einstellung „${name}“`));
 const tapIn=(w,name,label)=>{const root=w.$$(`[data-setting="${name}"],[data-section="${name}"]`).find(x=>w.visible(x));
   ok(root,`Keine Einstellung und kein Bereich „${name}“`);w.button(label.replace(/^-$/,'−'),root).click()};
-step('ich {string} einschalte',(w,name)=>{const b=setting(w,name).querySelector('[role="switch"]');ok(b,`„${name}“ ist kein Schalter`);b.click()});
+step('ich {string} ausschalte',(w,name)=>{const b=setting(w,name).querySelector('[role="switch"]');ok(b,`„${name}“ ist kein Schalter`);b.click()});
 step(['gibt es keine Einstellung {string}','es gibt keine Einstellung {string}'],(w,name)=>
   ok(![...settingsRoot(w).querySelectorAll(`[data-setting="${name}"]`)].some(x=>w.visible(x)),`Die Einstellung „${name}“ ist zu sehen`));
 step('ich bei {string} auf {string} tippe',(w,name,label)=>tapIn(w,name,label));

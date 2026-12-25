@@ -9,8 +9,10 @@ export const lapMode=m=>m==='amrap'||m==='fortime';
 /* ausgeschaltete Schalter (false) zählen nicht: so bleibt ein Timer aus einer älteren Version, der das Feld noch nicht kennt, derselbe */
 export const keyOf=(m,c)=>m+':'+JSON.stringify(c,(k,v)=>v===false?undefined:v);
 
-/* Tabata: Pause zwischen zwei Sätzen; mit lastRest kommt der Rest nach der letzten Runde dazu (eine durchgehende Pause) */
-export const tabataSetRest=c=>c.setRest+(c.lastRest?c.rest:0);
+/* Tabata: Pause zwischen zwei Sätzen. Auch die letzte Runde eines Satzes hat ihren Rest, er kommt vor den Rest zwischen Sätzen
+   (eine durchgehende Pause). Abschaltbar: noLastRest. Gespeichert wird nur das Abschalten, ältere Einträge gelten als an. */
+export const tabataLastRest=c=>c.noLastRest?0:c.rest;
+export const tabataSetRest=c=>c.setRest+tabataLastRest(c);
 
 export function total(m,c){
   if(m==='tabata')return c.sets*(c.rounds*c.work+(c.rounds-1)*c.rest)+(c.sets-1)*tabataSetRest(c);
@@ -30,7 +32,7 @@ export function detail(m,c){
    lead: so viele Sekunden am Anfang einer Satzpause sind der mitgenommene Rest (nur für die Darstellung) */
 export function build(m,c,prep){const seg=[];if(prep)seg.push({k:'prep',dur:prep});
   if(m==='tabata')for(let s=1;s<=c.sets;s++){for(let r=1;r<=c.rounds;r++){seg.push({k:'work',dur:c.work,r,set:s});if(r<c.rounds&&c.rest)seg.push({k:'rest',dur:c.rest,r,set:s})}
-    if(s<c.sets&&tabataSetRest(c))seg.push({k:'setrest',dur:tabataSetRest(c),lead:c.lastRest?c.rest:0,r:c.rounds,set:s})}
+    if(s<c.sets&&tabataSetRest(c))seg.push({k:'setrest',dur:tabataSetRest(c),lead:tabataLastRest(c),r:c.rounds,set:s})}
   if(m==='emom')for(let r=1;r<=c.rounds;r++)seg.push({k:'work',dur:c.every,r});
   if(m==='amrap')for(let s=1;s<=c.sets;s++){seg.push({k:'work',dur:c.dur,set:s});if(s<c.sets&&c.setRest)seg.push({k:'setrest',dur:c.setRest,set:s})}
   if(m==='fortime')seg.push({k:'work',dur:c.cap||Infinity,up:true});
