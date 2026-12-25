@@ -64,6 +64,9 @@ h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.01em}
 .chips button{height:40px;border-radius:2px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);color:var(--sub);font-family:var(--cond);font-size:18px;font-weight:600}
 .chips button[aria-pressed=true]{background:var(--segon);color:var(--text);box-shadow:inset 0 0 0 1.5px var(--text)}
 .tl{display:flex;flex-direction:column;gap:7px;padding:0 2px}
+/* Übersicht (Ablauf/Gesamt) unten über dem Start-Knopf, in jedem Modus auf derselben Höhe; ist es eng, folgt sie einfach den Einstellungen */
+#body{flex:1 0 auto}
+#body>[data-overview]{margin-top:auto}
 .tl .r{display:flex;justify-content:space-between;align-items:baseline}
 .tl b{font-family:var(--cond);font-size:24px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
 .tl svg{width:100%;height:20px;display:block}
