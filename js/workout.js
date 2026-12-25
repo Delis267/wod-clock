@@ -6,8 +6,12 @@ export const MC={fortime:'#3b82f6',amrap:'#ff8a1f',emom:'#8b5cf6',tabata:'#1fc8c
 
 /* AMRAP und For Time zählen Runden per Tippen */
 export const lapMode=m=>m==='amrap'||m==='fortime';
-/* ausgeschaltete Schalter (false) zählen nicht: so bleibt ein Timer aus einer älteren Version, der das Feld noch nicht kennt, derselbe */
-export const keyOf=(m,c)=>m+':'+JSON.stringify(c,(k,v)=>v===false?undefined:v);
+/* Schlüssel für „derselbe Timer“ (Verlauf, Favoriten). Zählt nur, was den Ablauf ändert:
+   ausgeschaltete Schalter (false) nicht, damit ältere Einträge ohne das Feld dieselben bleiben,
+   und noLastRest nicht, wenn es nur einen Satz oder keinen Rest gibt */
+export const keyOf=(m,c)=>{
+  if(m==='tabata'&&(c.sets<2||!c.rest)){c={...c};delete c.noLastRest}
+  return m+':'+JSON.stringify(c,(k,v)=>v===false?undefined:v)};
 
 /* Tabata: Pause zwischen zwei Sätzen. Auch die letzte Runde eines Satzes hat ihren Rest, er kommt vor den Rest zwischen Sätzen
    (eine durchgehende Pause). Abschaltbar: noLastRest. Gespeichert wird nur das Abschalten, ältere Einträge gelten als an. */

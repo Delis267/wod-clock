@@ -33,6 +33,17 @@ Funktionalität: Gespeichert – Favoriten und Verlauf
     Dann lautet der Verlauf "Tabata"
     Und "Tabata" ist im Verlauf als Favorit markiert
 
+  Szenario: Ein Schalter, der nichts bewirkt, macht keinen anderen Timer
+    Angenommen der Countdown ist aus
+    Und ein klassisches Tabata steht aus einer älteren Version im Verlauf und bei den Favoriten
+    Und bei Tabata ist „Rest nach jeder Runde“ aus
+    Wenn ich "Tabata" starte
+    Und ich auf "Beenden" tippe
+    Und ich auf "Beenden" tippe
+    Und ich auf "Favoriten und Verlauf" tippe
+    Dann lautet der Verlauf "Tabata"
+    Und "Tabata" ist im Verlauf als Favorit markiert
+
   Szenario: Der Verlauf behält nur die letzten 10 Timer
     Angenommen der Countdown ist aus
     Und der Verlauf enthält 10 Workouts
