@@ -1,7 +1,7 @@
 /* Vergleicht zwei Screenshots ohne Abhängigkeiten: PNG lesen (nur Node/zlib) und in 4×4-Blöcken vergleichen.
    Chrome rendert die Leuchteffekte der LED-Ziffern nicht immer pixelgleich; das sind einzelne verstreute Pixel.
-   Gemittelt über einen Block fallen sie kaum ins Gewicht (gemessen: höchstens 11 von 255), eine echte Änderung
-   wie ein anderer Text oder eine andere Ziffer schon (gemessen: bis 178). */
+   Gemittelt über einen Block fallen sie kaum ins Gewicht, eine echte Änderung wie ein anderer Text oder eine andere
+   Ziffer schon. */
 const fs=require('fs'),zlib=require('zlib');
 
 /* liest PNGs mit 8 Bit je Kanal, RGB oder RGBA, ohne Interlacing (so speichert Chrome Screenshots) */
@@ -18,12 +18,13 @@ function readPNG(file){
       px[o+x]=v&255}}
   return {w,h,bpp,px}}
 
-/* true, wenn sich die Bilder sichtbar unterscheiden: andere Größe oder ein 4×4-Block weicht um mehr als 24 ab */
+/* true, wenn sich die Bilder sichtbar unterscheiden: andere Größe oder die mittlere Abweichung in einem 4×4-Block
+   liegt über LIMIT. Gemittelt wird der Betrag je Pixel, damit sich hellere und dunklere Pixel nicht aufheben. */
 function differs(fileA,fileB,N=4,LIMIT=24){
   const A=readPNG(fileA),B=readPNG(fileB);if(A.w!==B.w||A.h!==B.h)return true;
   for(let by=0;by+N<=A.h;by+=N)for(let bx=0;bx+N<=A.w;bx+=N)for(let c=0;c<3;c++){let s=0;
-    for(let y=by;y<by+N;y++)for(let x=bx;x<bx+N;x++)s+=A.px[(y*A.w+x)*A.bpp+c]-B.px[(y*B.w+x)*B.bpp+c];
-    if(Math.abs(s)/(N*N)>LIMIT)return true}
+    for(let y=by;y<by+N;y++)for(let x=bx;x<bx+N;x++)s+=Math.abs(A.px[(y*A.w+x)*A.bpp+c]-B.px[(y*B.w+x)*B.bpp+c]);
+    if(s/(N*N)>LIMIT)return true}
   return false}
 
 module.exports={readPNG,differs};

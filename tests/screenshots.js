@@ -45,8 +45,11 @@ function shoot(chrome,port,name,[w,h]){
     p.on('exit',code=>{
       if(code!==0||!fs.existsSync(out)){fs.rmSync(profile,{recursive:true,force:true});return reject(new Error(`${name}: Chrome endete mit Code ${code}`))}
       /* nur ersetzen, wenn sich das Bild sichtbar unterscheidet */
-      const dest=path.join(OUT,name+'.png'),neu=!fs.existsSync(dest),changed=neu||differs(dest,out);
-      if(changed)fs.copyFileSync(out,dest);
+      /* ein unlesbares vorhandenes Bild (z. B. von einem abgebrochenen Lauf) gilt als geändert und wird ersetzt */
+      const dest=path.join(OUT,name+'.png'),neu=!fs.existsSync(dest);
+      let changed=neu;if(!neu)try{changed=differs(dest,out)}catch(e){changed=true}
+      /* erst neben das Ziel kopieren, dann umbenennen: ein Abbruch hinterlässt kein halbes Bild */
+      if(changed){const tmp=dest+'.tmp';fs.copyFileSync(out,tmp);fs.renameSync(tmp,dest)}
       fs.rmSync(profile,{recursive:true,force:true,maxRetries:5});
       resolve(`${path.relative(ROOT,dest)} ${neu?'(neu)':changed?'(geändert)':'(unverändert)'}`)})})}
 

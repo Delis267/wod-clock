@@ -58,8 +58,8 @@ Und so läuft die Uhr:
       <h3>For Time</h3>
       Die Uhr läuft hoch. <b>Tippen auf die Uhr zählt eine Runde</b>, darunter stehen alle Zwischenzeiten,
       die schnellste Runde ist markiert. Mit Rundenziel (z. B. 5 RFT) <b>endet das Workout automatisch</b>
-      nach der letzten Runde, sonst mit „Fertig“. Mit Time Cap zeigt die Leiste unten das Soll-Tempo:
-      Cap geteilt durch die Runden.
+      nach der letzten Runde, sonst mit „Fertig“. Mit Time Cap zeigt die Leiste unten den Weg bis zum Cap,
+      mit Rundenziel zusätzlich das Soll-Tempo: Cap geteilt durch die Runden.
     </td>
   </tr>
   <tr>
